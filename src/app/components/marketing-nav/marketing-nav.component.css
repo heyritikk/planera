@@ -1,0 +1,86 @@
+.marketing-navbar {
+  background: white;
+  border-bottom: 1px solid var(--gray-200);
+  padding: var(--spacing-md) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.marketing-navbar .nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+}
+
+.marketing-navbar .nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.marketing-navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  text-decoration: none;
+  color: inherit;
+}
+
+.marketing-navbar .logo-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--primary-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.marketing-navbar .logo-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.marketing-navbar .logo-text {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--theme-purple), var(--theme-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.marketing-navbar .nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xl);
+  flex: 1;
+  justify-content: center;
+}
+
+.marketing-navbar .nav-link {
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--gray-700);
+  transition: color 0.2s ease;
+}
+
+.marketing-navbar .nav-link:hover {
+  color: var(--primary-600);
+}
+
+.marketing-navbar .nav-link.active {
+  color: var(--primary-600);
+  font-weight: 600;
+}
+
+.marketing-navbar .nav-actions {
+  display: flex;
+  align-items: center;
+}

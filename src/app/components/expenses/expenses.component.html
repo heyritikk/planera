@@ -1,0 +1,103 @@
+<app-layout>
+<div class="expenses-page">
+  <div class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Expenses</h1>
+          <p>Track and manage your expenses</p>
+        </div>
+        <button class="btn btn-primary" (click)="openCreateModal()">
+          + Submit Expense
+        </button>
+      </div>
+
+      <div class="expenses-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Budget</th>
+              <th>Amount</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th *ngIf="canApproveExpense()">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let expense of expenses">
+              <td>{{ expense.description }}</td>
+              <td>{{ getBudgetName(expense.budgetId) }}</td>
+              <td>${{ expense.amount.toLocaleString() }}</td>
+              <td>{{ expense.category }}</td>
+              <td>{{ expense.date | date:'shortDate' }}</td>
+              <td>
+                <span class="status-badge" [class]="getStatusClass(expense.status)">
+                  {{ expense.status }}
+                </span>
+              </td>
+              <td *ngIf="canApproveExpense()">
+                <div class="action-buttons" *ngIf="expense.status === 'Pending'">
+                  <button class="btn btn-sm btn-success" (click)="approveExpense(expense)">
+                    Approve
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="rejectExpense(expense)">
+                    Reject
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="expenses.length === 0">
+              <td [attr.colspan]="canApproveExpense() ? 7 : 6" class="empty-state">
+                No expenses found. Submit one to get started!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Expense Modal -->
+  <div class="modal-overlay" *ngIf="showCreateModal" (click)="closeCreateModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Submit New Expense</h2>
+        <button class="btn-icon" (click)="closeCreateModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="label">Budget</label>
+          <select class="input" [(ngModel)]="newExpense.budgetId" required>
+            <option value="">Select a budget</option>
+            <option *ngFor="let budget of budgets" [value]="budget.id">
+              {{ budget.name }}
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Description</label>
+          <input type="text" class="input" [(ngModel)]="newExpense.description" placeholder="Office supplies" required />
+        </div>
+        <div class="form-group">
+          <label class="label">Amount</label>
+          <input type="number" class="input" [(ngModel)]="newExpense.amount" placeholder="100.00" required />
+        </div>
+        <div class="form-group">
+          <label class="label">Category</label>
+          <input type="text" class="input" [(ngModel)]="newExpense.category" placeholder="Supplies" required />
+        </div>
+        <div class="form-group">
+          <label class="label">Date</label>
+          <input type="date" class="input" [(ngModel)]="newExpense.date" required />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeCreateModal()">Cancel</button>
+        <button class="btn btn-primary" (click)="createExpense()">Submit Expense</button>
+      </div>
+    </div>
+  </div>
+</div>
+</app-layout>

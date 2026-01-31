@@ -1,0 +1,121 @@
+<app-layout>
+<div class="budgets-page">
+  <div class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Budgets</h1>
+          <p>Manage and track your budgets</p>
+        </div>
+        <button *ngIf="canCreateBudget()" class="btn btn-primary" (click)="openCreateModal()">
+          + Create Budget
+        </button>
+      </div>
+
+      <div class="budgets-grid">
+        <div class="budget-card" *ngFor="let budget of budgets">
+          <div class="budget-header">
+            <h3>{{ budget.name }}</h3>
+            <div class="budget-actions">
+              <span class="budget-status" [style.color]="getStatusColor(budget.status)">
+                {{ budget.status }}
+              </span>
+              <button 
+                *ngIf="canToggleActive() && budget.status === 'Active'"
+                class="btn btn-outline btn-sm"
+                (click)="setBudgetInactive(budget.id)"
+                title="Set Inactive"
+              >
+                Set Inactive
+              </button>
+              <button 
+                *ngIf="canToggleActive() && budget.status !== 'Active'"
+                class="btn btn-outline btn-sm"
+                (click)="setBudgetActive(budget.id)"
+                title="Set Active"
+              >
+                Set Active
+              </button>
+            </div>
+          </div>
+          <div class="budget-info">
+            <div class="budget-meta">
+              <span>{{ budget.department }}</span>
+              <span>•</span>
+              <span>{{ budget.category }}</span>
+              <span>•</span>
+              <span>{{ budget.period }}</span>
+            </div>
+            <div class="budget-amounts">
+              <div class="amount-item">
+                <span class="amount-label">Allocated</span>
+                <span class="amount-value">${{ budget.allocatedAmount.toLocaleString() }}</span>
+              </div>
+              <div class="amount-item">
+                <span class="amount-label">Spent</span>
+                <span class="amount-value">${{ budget.spentAmount.toLocaleString() }}</span>
+              </div>
+              <div class="amount-item">
+                <span class="amount-label">Remaining</span>
+                <span class="amount-value" [class.negative]="getRemainingBudget(budget) < 0">
+                  ${{ getRemainingBudget(budget).toLocaleString() }}
+                </span>
+              </div>
+            </div>
+            <div class="progress-bar">
+              <div 
+                class="progress-fill" 
+                [style.width.%]="getMinPercentage(getBudgetPercentage(budget))"
+                [style.background-color]="getBudgetPercentage(budget) > 100 ? 'var(--error)' : 'var(--primary-600)'"
+              ></div>
+            </div>
+            <div class="progress-text">
+              {{ getBudgetPercentage(budget).toFixed(1) }}% used
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="budgets.length === 0" class="empty-state">
+        <p>No budgets found. Create one to get started!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Budget Modal -->
+  <div class="modal-overlay" *ngIf="showCreateModal" (click)="closeCreateModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Create New Budget</h2>
+        <button class="btn-icon" (click)="closeCreateModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="label">Budget Name</label>
+          <input type="text" class="input" [(ngModel)]="newBudget.name" placeholder="Q1 Marketing Budget" />
+        </div>
+        <div class="form-group">
+          <label class="label">Department</label>
+          <input type="text" class="input" [(ngModel)]="newBudget.department" placeholder="Marketing" />
+        </div>
+        <div class="form-group">
+          <label class="label">Category</label>
+          <input type="text" class="input" [(ngModel)]="newBudget.category" placeholder="Marketing" />
+        </div>
+        <div class="form-group">
+          <label class="label">Allocated Amount</label>
+          <input type="number" class="input" [(ngModel)]="newBudget.allocatedAmount" placeholder="50000" />
+        </div>
+        <div class="form-group">
+          <label class="label">Period</label>
+          <input type="text" class="input" [(ngModel)]="newBudget.period" placeholder="2024-Q1" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeCreateModal()">Cancel</button>
+        <button class="btn btn-primary" (click)="createBudget()">Create Budget</button>
+      </div>
+    </div>
+  </div>
+</div>
+</app-layout>

@@ -1,0 +1,23 @@
+<div class="marketing-page">
+  <app-marketing-nav></app-marketing-nav>
+  <section class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <h1>Pricing</h1>
+        <p class="subtitle">Simple, transparent pricing for teams of all sizes</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card" *ngFor="let plan of plans" [class.highlighted]="plan.highlighted">
+          <h3>{{ plan.name }}</h3>
+          <div class="price">
+            <span class="amount">{{ plan.price }}</span><span class="period">{{ plan.period }}</span>
+          </div>
+          <ul class="features-list">
+            <li *ngFor="let f of plan.features">{{ f }}</li>
+          </ul>
+          <a [routerLink]="plan.name === 'Enterprise' ? '/contact' : '/login'" class="btn" [class.btn-primary]="plan.highlighted" [class.btn-outline]="!plan.highlighted">{{ plan.cta }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

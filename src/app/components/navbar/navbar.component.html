@@ -1,0 +1,43 @@
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-content">
+      <div class="nav-left">
+        <a routerLink="/dashboard" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 8 L16 16 L22 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="logo-text">Planera</span>
+        </a>
+        <div class="nav-links">
+          <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+          <a routerLink="/budgets" routerLinkActive="active">Budgets</a>
+          <a routerLink="/expenses" routerLinkActive="active">Expenses</a>
+          <a routerLink="/reports" routerLinkActive="active">Reports</a>
+          <a routerLink="/admin" routerLinkActive="active" *ngIf="canAccessAdmin()">Admin</a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="user-menu">
+          <div class="user-info">
+            <span class="user-name">{{ currentUser?.name }}</span>
+            <span class="user-role">{{ currentUser?.role }}</span>
+          </div>
+          <div class="menu-dropdown">
+            <button class="menu-toggle" (click)="toggleMenu()">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="dropdown-menu" *ngIf="showMenu">
+              <a routerLink="/settings" class="dropdown-item">Settings</a>
+              <button class="dropdown-item" (click)="logout()">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

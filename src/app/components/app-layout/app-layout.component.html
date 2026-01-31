@@ -1,0 +1,52 @@
+<div class="app-layout">
+  <!-- Top Navbar -->
+  <nav class="top-navbar">
+    <div class="navbar-content">
+      <div class="navbar-left">
+        <a routerLink="/dashboard" class="logo" title="Go to home">
+          <div class="logo-icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 8 L16 16 L22 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="logo-text">Planera</span>
+        </a>
+        <button class="sidebar-toggle" (click)="toggleSidebar()" *ngIf="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+            <path d="M3 5h14M3 10h14M3 15h14" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="navbar-right">
+        <div class="user-info">
+          <span class="user-name">{{ currentUser?.name }}</span>
+          <span class="user-role">{{ currentUser?.role }}</span>
+        </div>
+        <button class="btn btn-outline btn-sm" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="layout-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" [class.sidebar-collapsed]="!sidebarOpen">
+      <nav class="sidebar-nav">
+        <a 
+          *ngFor="let item of navigationItems" 
+          [routerLink]="item.route" 
+          routerLinkActive="active" 
+          class="nav-item"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span class="nav-label">{{ item.label }}</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <ng-content></ng-content>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,143 @@
+<app-layout>
+<div class="dashboard">
+  <div class="dashboard-content">
+    <div class="container">
+      <div class="dashboard-header">
+        <div>
+          <h1>Manager Dashboard</h1>
+          <p class="welcome-text">Welcome back, {{ currentUser?.name }}!</p>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats.totalBudgets }}</div>
+            <div class="stat-label">Department Budgets</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <div class="stat-value">${{ stats.totalAllocated.toLocaleString() }}</div>
+            <div class="stat-label">Total Allocated</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💸</div>
+          <div class="stat-info">
+            <div class="stat-value">${{ stats.totalSpent.toLocaleString() }}</div>
+            <div class="stat-label">Total Spent</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats.pendingExpenses }}</div>
+            <div class="stat-label">Pending Approvals</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budgets Overview -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Department Budgets</h2>
+          <a routerLink="/budgets" class="btn btn-outline">View All</a>
+        </div>
+        <div class="budgets-grid">
+          <div class="budget-card" *ngFor="let budget of budgets.slice(0, 3)">
+            <div class="budget-header">
+              <h3>{{ budget.name }}</h3>
+              <span class="budget-status" [style.color]="getStatusColor(budget.status)">
+                {{ budget.status }}
+              </span>
+            </div>
+            <div class="budget-info">
+              <div class="budget-meta">
+                <span>{{ budget.department }}</span>
+                <span>•</span>
+                <span>{{ budget.period }}</span>
+              </div>
+              <div class="budget-amounts">
+                <div class="amount-item">
+                  <span class="amount-label">Allocated</span>
+                  <span class="amount-value">${{ budget.allocatedAmount.toLocaleString() }}</span>
+                </div>
+                <div class="amount-item">
+                  <span class="amount-label">Spent</span>
+                  <span class="amount-value">${{ budget.spentAmount.toLocaleString() }}</span>
+                </div>
+                <div class="amount-item">
+                  <span class="amount-label">Remaining</span>
+                  <span class="amount-value">${{ getRemainingBudget(budget).toLocaleString() }}</span>
+                </div>
+              </div>
+              <div class="progress-bar">
+                <div 
+                  class="progress-fill" 
+                  [style.width.%]="getBudgetPercentage(budget)"
+                  [style.background-color]="getBudgetPercentage(budget) > 100 ? 'var(--error)' : 'var(--primary-600)'"
+                ></div>
+              </div>
+              <div class="progress-text">
+                {{ getBudgetPercentage(budget).toFixed(1) }}% used
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Approvals -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Pending Approvals</h2>
+          <a routerLink="/expenses" class="btn btn-outline">View All</a>
+        </div>
+        <div class="expenses-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let expense of pendingExpensesList">
+                <td>{{ expense.description }}</td>
+                <td>${{ expense.amount.toLocaleString() }}</td>
+                <td>{{ expense.category }}</td>
+                <td>{{ expense.date | date:'shortDate' }}</td>
+                <td>
+                  <span class="status-badge status-pending">
+                    {{ expense.status }}
+                  </span>
+                </td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn btn-sm btn-success" (click)="approveExpense(expense)">
+                      Approve
+                    </button>
+                    <button class="btn btn-sm btn-danger" (click)="rejectExpense(expense)">
+                      Reject
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="hasNoPendingExpenses">
+                <td colspan="6" class="empty-state">No pending approvals</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</app-layout>

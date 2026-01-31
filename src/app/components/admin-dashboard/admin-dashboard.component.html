@@ -1,0 +1,102 @@
+<app-layout>
+<div class="admin-page">
+  <div class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage budgets and users across the organization</p>
+      </div>
+
+      <!-- Admin Stats -->
+      <div class="admin-stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Budgets</div>
+          <div class="stat-value">{{ budgets.length }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Allocated</div>
+          <div class="stat-value">${{ getTotalAllocated().toLocaleString() }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Spent</div>
+          <div class="stat-value">${{ getTotalSpent().toLocaleString() }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Over Budget</div>
+          <div class="stat-value">{{ getOverBudgetCount() }}</div>
+        </div>
+      </div>
+
+      <!-- All Budgets -->
+      <div class="admin-section">
+        <h2>All Budgets</h2>
+        <div class="budgets-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Allocated</th>
+                <th>Spent</th>
+                <th>Remaining</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let budget of budgets">
+                <td>{{ budget.name }}</td>
+                <td>{{ budget.department }}</td>
+                <td>${{ budget.allocatedAmount.toLocaleString() }}</td>
+                <td>${{ budget.spentAmount.toLocaleString() }}</td>
+                <td [class.negative]="(budget.allocatedAmount - budget.spentAmount) < 0">
+                  ${{ (budget.allocatedAmount - budget.spentAmount).toLocaleString() }}
+                </td>
+                <td>
+                  <span class="status-badge" [class]="'status-' + budget.status.toLowerCase().replace(' ', '-')">
+                    {{ budget.status }}
+                  </span>
+                </td>
+              </tr>
+              <tr *ngIf="budgets.length === 0">
+                <td colspan="6" class="empty-state">No budgets found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div class="admin-section">
+        <h2>Users</h2>
+        <div class="users-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Department</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of users">
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="role-badge" [class]="'role-' + user.role.toLowerCase()">
+                    {{ user.role }}
+                  </span>
+                </td>
+                <td>{{ user.department || 'N/A' }}</td>
+              </tr>
+              <tr *ngIf="users.length === 0">
+                <td colspan="4" class="empty-state">No users found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</app-layout>

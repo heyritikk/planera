@@ -1,0 +1,228 @@
+<div class="landing-page">
+  <app-marketing-nav></app-marketing-nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-app-name">Planera</h1>
+        <p class="hero-slogan">A new era of budgeting</p>
+        <p class="hero-description">
+          Streamline your company's internal budget and expense management with Planera. 
+          Track budgets, submit expenses, and generate reports—all in one powerful platform designed for your team.
+        </p>
+        <div class="hero-cta">
+          <a routerLink="/login" href="/login" class="btn btn-primary">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Working Model: Create Budget (card style like FAQ item) -->
+  <section class="working-model">
+    <div class="container">
+      <div class="working-model-card">
+        <div class="working-model-header-row">
+          <div class="working-model-header-left">
+            <h2>Create your first budget</h2>
+            <div class="working-model-tags">
+              <span class="tag">No signup</span>
+              <span class="tag">Save to dashboard</span>
+            </div>
+          </div>
+          <div class="working-model-accent">
+            <button type="button" class="accent-circle" aria-label="Scroll to form">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 15l-6-6-6 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="working-model-intro">Try it now — no signup required. When you're ready to save, we'll take you to login and your budget will be waiting.</p>
+        <form class="working-model-form" (ngSubmit)="onSubmitBudget()" #budgetForm>
+          <div class="form-row form-row-five">
+            <div class="form-group">
+              <label class="label">Budget name</label>
+              <input type="text" class="input" [(ngModel)]="draftBudget.name" name="draftName" placeholder="e.g. Q1 Marketing" />
+            </div>
+            <div class="form-group">
+              <label class="label">Department</label>
+              <input type="text" class="input" [(ngModel)]="draftBudget.department" name="draftDepartment" placeholder="e.g. Marketing" />
+            </div>
+            <div class="form-group">
+              <label class="label">Category</label>
+              <input type="text" class="input" [(ngModel)]="draftBudget.category" name="draftCategory" placeholder="e.g. Campaigns" />
+            </div>
+            <div class="form-group">
+              <label class="label">Amount ($)</label>
+              <input type="number" class="input" [(ngModel)]="draftBudget.allocatedAmount" name="draftAmount" placeholder="50000" min="0" />
+            </div>
+            <div class="form-group">
+              <label class="label">Period</label>
+              <input type="text" class="input" [(ngModel)]="draftBudget.period" name="draftPeriod" placeholder="e.g. 2026-Q1" />
+            </div>
+          </div>
+          <div class="working-model-cta">
+            <button type="submit" class="btn btn-primary btn-lg">Save budget →</button>
+            <p class="form-hint">You'll sign in to save — then see your budget in your dashboard.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="feature-section-header">
+        <h2>What you get with <span class="gradient-text">Planera</span></h2>
+        <p>Budget tools designed to accelerate your growth. From creating budgets and tracking expenses to approvals and reports—all in one platform.</p>
+      </div>
+      <div class="feature-tabs">
+        <button type="button" class="feature-tab" [class.active]="featureTab === 'budgets'" (click)="featureTab = 'budgets'">
+          <span class="feature-tab-icon">💰</span>
+          <span>Budgets</span>
+        </button>
+        <button type="button" class="feature-tab" [class.active]="featureTab === 'expenses'" (click)="featureTab = 'expenses'">
+          <span class="feature-tab-icon">✍️</span>
+          <span>Expenses</span>
+        </button>
+        <button type="button" class="feature-tab" [class.active]="featureTab === 'approvals'" (click)="featureTab = 'approvals'">
+          <span class="feature-tab-icon">✅</span>
+          <span>Approvals</span>
+        </button>
+        <button type="button" class="feature-tab" [class.active]="featureTab === 'reports'" (click)="featureTab = 'reports'">
+          <span class="feature-tab-icon">📊</span>
+          <span>Reports</span>
+        </button>
+        <button type="button" class="feature-tab" [class.active]="featureTab === 'notifications'" (click)="featureTab = 'notifications'">
+          <span class="feature-tab-icon">🔔</span>
+          <span>Notifications</span>
+        </button>
+      </div>
+      <div class="feature-cards-row">
+        <div class="feature-card feature-card-left">
+          <div class="feature-card-label">BUDGET TOOLS</div>
+          <ul class="feature-list">
+            <li><span class="bullet bullet-green"></span>Department Budgets</li>
+            <li><span class="bullet bullet-blue"></span>Allocation Tracking</li>
+            <li><span class="bullet bullet-green"></span>Period Management</li>
+          </ul>
+          <div class="feature-metric-block">
+            <div class="feature-metric-label">BUDGETS CREATED</div>
+            <div class="feature-metric-value">12</div>
+            <div class="feature-metric-period">This quarter</div>
+          </div>
+        </div>
+        <a routerLink="/login" href="/login" class="feature-card feature-card-center">
+          <div class="feature-card-banner">Smart Budgeting <span class="banner-tag">Smart</span></div>
+          <h3>Budgets & Planning</h3>
+          <p class="feature-card-subtitle">Allocate and track by department</p>
+          <div class="feature-metrics-inline">
+            <div class="metric-item">
+              <div class="metric-value">Real-time</div>
+              <div class="metric-label">Visibility</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value">100%</div>
+              <div class="metric-label">Accuracy</div>
+            </div>
+          </div>
+          <span class="feature-cta-pill">FULL VISIBILITY</span>
+        </a>
+        <div class="feature-card feature-card-right">
+          <div class="feature-card-label">EXPENSE STATUS</div>
+          <div class="feature-bars">
+            <div class="feature-bar-item">
+              <span class="bar-label">Approved</span>
+              <div class="bar-track"><div class="bar-fill bar-fill-green" style="width: 85%"></div></div>
+              <span class="bar-pct">85%</span>
+            </div>
+            <div class="feature-bar-item">
+              <span class="bar-label">Pending</span>
+              <div class="bar-track"><div class="bar-fill bar-fill-blue" style="width: 10%"></div></div>
+              <span class="bar-pct">10%</span>
+            </div>
+            <div class="feature-bar-item">
+              <span class="bar-label">Rejected</span>
+              <div class="bar-track"><div class="bar-fill bar-fill-green" style="width: 5%"></div></div>
+              <span class="bar-pct">5%</span>
+            </div>
+          </div>
+          <div class="feature-organic">↑ +24% this month</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="faq-header">
+        <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+        <p>Find answers to common questions about Planera and get the help you need.</p>
+      </div>
+      <div class="faq-tabs">
+        <button type="button" class="faq-tab" [class.active]="faqCategory === 'general'" (click)="faqCategory = 'general'">
+          <span class="faq-tab-icon">?</span>
+          <span>General</span>
+        </button>
+        <button type="button" class="faq-tab" [class.active]="faqCategory === 'billing'" (click)="faqCategory = 'billing'">
+          <span class="faq-tab-icon">📄</span>
+          <span>Billing</span>
+        </button>
+        <button type="button" class="faq-tab" [class.active]="faqCategory === 'budgets'" (click)="faqCategory = 'budgets'">
+          <span class="faq-tab-icon">🚀</span>
+          <span>Budgets</span>
+        </button>
+        <button type="button" class="faq-tab" [class.active]="faqCategory === 'technical'" (click)="faqCategory = 'technical'">
+          <span class="faq-tab-icon">⚙️</span>
+          <span>Technical</span>
+        </button>
+      </div>
+      <div class="faq-accordion">
+        <div class="faq-item" *ngFor="let item of filteredFaqs; let i = index">
+          <button type="button" class="faq-question" (click)="toggleFaq(i)" [attr.aria-expanded]="expandedFaqIndex === i">
+            <span>{{ item.question }}</span>
+            <span class="faq-chevron" [class.expanded]="expandedFaqIndex === i">▼</span>
+          </button>
+          <div class="faq-answer" [class.open]="expandedFaqIndex === i">
+            <p>{{ item.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Planera</h3>
+          <p>A new era of budgeting</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Product</h4>
+            <a routerLink="/feature" href="/feature">Features</a>
+            <a routerLink="/pricing" href="/pricing">Pricing</a>
+          </div>
+          <div class="footer-column">
+            <h4>Company</h4>
+            <a routerLink="/" href="/">About</a>
+            <a routerLink="/contact" href="/contact">Contact</a>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <a routerLink="/feature" href="/feature">Documentation</a>
+            <a routerLink="/contact" href="/contact">Support</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Planera. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</div>

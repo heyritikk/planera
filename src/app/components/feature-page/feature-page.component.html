@@ -1,0 +1,18 @@
+<div class="marketing-page">
+  <app-marketing-nav></app-marketing-nav>
+  <section class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <h1>Features</h1>
+        <p class="subtitle">Everything you need for effective budget and expense management</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let f of features">
+          <div class="feature-icon">{{ f.icon }}</div>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,41 @@
+<div class="marketing-page">
+  <app-marketing-nav></app-marketing-nav>
+  <section class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <h1>Contact</h1>
+        <p class="subtitle">Get in touch with our team</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h3>Planera</h3>
+          <p>A new era of budgeting</p>
+          <ul class="contact-details">
+            <li>Email: hello&#64;planera.com</li>
+            <li>Support: support&#64;planera.com</li>
+          </ul>
+        </div>
+        <div class="contact-form-wrapper">
+          <form class="contact-form" (ngSubmit)="onSubmit()" *ngIf="!submitted">
+            <div class="form-group">
+              <label class="label">Name</label>
+              <input type="text" class="input" [(ngModel)]="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label class="label">Email</label>
+              <input type="email" class="input" [(ngModel)]="email" name="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label class="label">Message</label>
+              <textarea class="input textarea" [(ngModel)]="message" name="message" placeholder="Your message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+          <div class="success-message" *ngIf="submitted">
+            <p>Thanks for reaching out! We'll get back to you soon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

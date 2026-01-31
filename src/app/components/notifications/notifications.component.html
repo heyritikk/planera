@@ -1,0 +1,61 @@
+<app-layout>
+<div class="notifications-page">
+  <div class="page-content">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Notifications</h1>
+          <p>Stay updated with your budget and expense activities</p>
+        </div>
+        <button 
+          class="btn btn-outline" 
+          (click)="markAllAsRead()"
+          *ngIf="getUnreadCount() > 0"
+        >
+          Mark All as Read
+        </button>
+      </div>
+
+      <div class="notifications-list">
+        <div 
+          class="notification-card" 
+          *ngFor="let notification of notifications"
+          [class.unread]="!notification.read"
+        >
+          <div class="notification-icon">
+            {{ getNotificationIcon(notification.type) }}
+          </div>
+          <div class="notification-content">
+            <div class="notification-header">
+              <h3>{{ notification.title }}</h3>
+              <span class="notification-date">{{ notification.date | date:'short' }}</span>
+            </div>
+            <p class="notification-message">{{ notification.message }}</p>
+          </div>
+          <div class="notification-actions">
+            <button 
+              class="btn-icon" 
+              *ngIf="!notification.read"
+              (click)="markAsRead(notification.id)"
+              title="Mark as read"
+            >
+              ✓
+            </button>
+            <button 
+              class="btn-icon" 
+              (click)="deleteNotification(notification.id)"
+              title="Delete"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="notifications.length === 0" class="empty-state">
+          <p>No notifications found</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</app-layout>
