@@ -43,13 +43,69 @@ export class AuthService {
     const users = this.getUsers();
     const user = users.find(u => u.email === email);
 
-    if (user && password === 'password') { // Simple password check for demo
+    if (user && this.verifyPassword(email, password)) {
       localStorage.setItem('currentUser', JSON.stringify(user));
       this.currentUserSubject.next(user);
       return true;
     }
 
     return false;
+  }
+
+  private verifyPassword(email: string, password: string): boolean {
+    const passwords = this.getPasswords();
+    return passwords[email] === password;
+  }
+
+  register(name: string, email: string, password: string, role: 'Employee' | 'Manager', department: string): boolean {
+    const users = this.getUsers();
+    
+    // Check if user already exists
+    if (users.some(u => u.email === email)) {
+      return false;
+    }
+
+    // Create new user
+    const newUser: User = {
+      id: (users.length + 1).toString(),
+      email,
+      name,
+      role,
+      department
+    };
+
+    // Add to users array
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+
+    // Store password
+    const passwords = this.getPasswords();
+    passwords[email] = password;
+    localStorage.setItem('passwords', JSON.stringify(passwords));
+
+    return true;
+  }
+
+  getUserByEmail(email: string): User | undefined {
+    const users = this.getUsers();
+    return users.find(u => u.email === email);
+  }
+
+  private getPasswords(): {[email: string]: string} {
+    const passwordsStr = localStorage.getItem('passwords');
+    if (passwordsStr) {
+      return JSON.parse(passwordsStr);
+    }
+
+    // Initialize with demo passwords
+    const demoPasswords = {
+      'admin@planera.com': 'password',
+      'manager@planera.com': 'password',
+      'employee@planera.com': 'password'
+    };
+
+    localStorage.setItem('passwords', JSON.stringify(demoPasswords));
+    return demoPasswords;
   }
 
   logout(): void {

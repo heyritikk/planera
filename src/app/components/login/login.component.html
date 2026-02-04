@@ -6,7 +6,8 @@
         <p class="slogan">A new era of budgeting</p>
       </div>
 
-      <form (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Login Form -->
+      <form *ngIf="!isSignUpMode" (ngSubmit)="onSubmit()" class="login-form">
         <div class="form-group">
           <label for="email" class="label">Email</label>
           <input
@@ -43,18 +44,92 @@
         </button>
       </form>
 
-      <div class="demo-accounts">
-        <p class="demo-title">Demo Accounts (Password: password)</p>
-        <div class="demo-buttons">
-          <button
-            *ngFor="let account of getDemoAccounts()"
-            type="button"
-            class="btn btn-outline btn-sm"
-            (click)="fillDemoAccount(account)"
-          >
-            {{ account.role }}
-          </button>
+      <!-- Sign Up Form -->
+      <form *ngIf="isSignUpMode" (ngSubmit)="onSignUp()" class="login-form">
+        <div class="form-group">
+          <label for="signupName" class="label">Full Name</label>
+          <input
+            type="text"
+            id="signupName"
+            class="input"
+            [(ngModel)]="signupName"
+            name="signupName"
+            placeholder="John Doe"
+            required
+          />
         </div>
+
+        <div class="form-group">
+          <label for="signupEmail" class="label">Email</label>
+          <input
+            type="email"
+            id="signupEmail"
+            class="input"
+            [(ngModel)]="signupEmail"
+            name="signupEmail"
+            placeholder="you@company.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signupDepartment" class="label">Department</label>
+          <select
+            id="signupDepartment"
+            class="input"
+            [(ngModel)]="signupDepartment"
+            name="signupDepartment"
+            required
+          >
+            <option value="" disabled selected>Select department</option>
+            <option value="Sales">Sales</option>
+            <option value="IT">IT</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="signupPassword" class="label">Password</label>
+          <input
+            type="password"
+            id="signupPassword"
+            class="input"
+            [(ngModel)]="signupPassword"
+            name="signupPassword"
+            placeholder="At least 6 characters"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signupConfirmPassword" class="label">Confirm Password</label>
+          <input
+            type="password"
+            id="signupConfirmPassword"
+            class="input"
+            [(ngModel)]="signupConfirmPassword"
+            name="signupConfirmPassword"
+            placeholder="Re-enter your password"
+            required
+          />
+        </div>
+
+        <div *ngIf="error" class="error-message">
+          {{ error }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Create Account</span>
+          <span *ngIf="isLoading">Creating account...</span>
+        </button>
+      </form>
+
+      <!-- Toggle between Login and Sign Up -->
+      <div class="toggle-mode">
+        <button type="button" class="btn-link" (click)="toggleMode()">
+          <span *ngIf="!isSignUpMode">Don't have an account? <strong>Sign Up</strong></span>
+          <span *ngIf="isSignUpMode">Already have an account? <strong>Sign In</strong></span>
+        </button>
       </div>
 
       <div class="login-footer">
